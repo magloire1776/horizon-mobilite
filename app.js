@@ -20,7 +20,7 @@ if(page==='pays'){
     const os=sortC(H.opps.filter(o=>o.p.includes(d.n)));
     $('pOpps').innerHTML=os.map(card).join('');
     $('pLien').href=d.lien[1];$('pLien').textContent=d.lien[0];
-    $('pContact').href='contact.html#'+k;
+    $('pContact').href='contact.html#'+k;$('pContact').textContent=d.seul?'Poser une question':'Être accompagné';$('pVoiesT').textContent=d.seul?'Ce que nous publions':'Les voies d\'entrée';
     $('pOther').innerHTML=Object.entries(H.pays).filter(([x])=>x!==k).map(([x,o])=>`<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none" href="pays.html#${x}">${o.n}</a>`).join('');
     scrollTo(0,0);
   };
@@ -37,7 +37,7 @@ if(page==='opportunites'){
 if(page==='niveau'){
   let st={p:'Tous pays',c:'all',q:''};
   try{Object.assign(st,JSON.parse(localStorage.getItem('hm-n')||'{}'))}catch(e){}
-  const pays=['Tous pays','Canada','France','Belgique','Suisse'],cib=[['all','Tous les publics'],['togo','Spécial Togo'],['afrique','Pour l\'Afrique']];
+  const pays=['Tous pays','Canada','France','Belgique','Suisse','Russie'],cib=[['all','Tous les publics'],['togo','Spécial Togo'],['afrique','Pour l\'Afrique']];
   $('paysF').insertAdjacentHTML('afterbegin',pays.map(x=>`<button class="chip" data-p="${x}">${x}</button>`).join('')+cib.map(([k,t])=>`<button class="chip" data-c="${k}">${t}</button>`).join(''));
   $('q').value=st.q||'';
   const sec=(title,arr)=>`<h2 style="margin-top:36px">${title} <span style="color:var(--mute);font-size:.6em">${arr.length}</span></h2>`+(arr.length?`<div class="opps" style="margin-top:16px">${arr.map(card).join('')}</div>`:'<div class="empty">Rien pour ce filtre pour le moment.</div>');
