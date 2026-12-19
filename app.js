@@ -21,9 +21,17 @@ france:'<svg viewBox="0 0 3 2"><rect width="1" height="2" fill="#002654"/><rect 
 belgique:'<svg viewBox="0 0 15 13"><rect width="5" height="13" fill="#000"/><rect x="5" width="5" height="13" fill="#fdda24"/><rect x="10" width="5" height="13" fill="#ef3340"/></svg>',
 suisse:'<svg viewBox="0 0 32 32"><rect width="32" height="32" fill="#da291c"/><rect x="13" y="6" width="6" height="20" fill="#fff"/><rect x="6" y="13" width="20" height="6" fill="#fff"/></svg>',
 russie:'<svg viewBox="0 0 9 6"><rect width="9" height="2" fill="#fff"/><rect y="2" width="9" height="2" fill="#0039a6"/><rect y="4" width="9" height="2" fill="#d52b1e"/></svg>'};
+const ART={
+canada:'<svg viewBox="0 0 100 100"><path fill="#d52b1e" stroke="#fff" stroke-width="3" d="M50 5L58 22L68 17L64 42L78 30L82 38L96 35L90 50L96 55L72 72L76 80L53 77L53 97L47 97L47 77L24 80L28 72L4 55L10 50L4 35L18 38L22 30L36 42L32 17L42 22Z"/></svg>',
+france:'<svg viewBox="0 0 100 100"><path fill="#26334a" stroke="#fff" stroke-width="2" d="M50 2L54 40L66 96L56 96C54 82 46 82 44 96L34 96L46 40Z"/><rect x="38" y="56" width="24" height="4" fill="#fff"/><rect x="43" y="34" width="14" height="3" fill="#fff"/></svg>',
+belgique:'<svg viewBox="0 0 100 100" stroke="#fff" stroke-width="4"><path d="M50 50L22 22M50 50L78 22M50 50L78 78M50 50L22 78M22 78L14 98M78 78L86 98M22 22L78 22M22 78L78 78" fill="none"/><g fill="#c9d3de"><circle cx="50" cy="50" r="12"/><circle cx="22" cy="22" r="9"/><circle cx="78" cy="22" r="9"/><circle cx="78" cy="78" r="9"/><circle cx="22" cy="78" r="9"/></g></svg>',
+suisse:'<svg viewBox="0 0 100 100"><path d="M2 92L36 24L54 54L68 36L98 92Z" fill="#5d7690"/><path d="M36 24L26 44L34 40L42 48L47 36ZM68 36L60 48L68 46L76 52Z" fill="#fff"/></svg>',
+russie:'<svg viewBox="0 0 100 100"><rect x="28" y="56" width="44" height="40" fill="#f4e7d0" stroke="#fff" stroke-width="2"/><rect x="44" y="74" width="12" height="22" rx="6" fill="#8a3b2b"/><path d="M50 8C50 18 70 26 70 40C70 50 60 56 50 56C40 56 30 50 30 40C30 26 50 18 50 8Z" fill="#d52b1e" stroke="#fff" stroke-width="2"/><path d="M40 34Q50 44 60 34M36 44Q50 54 64 44" stroke="#fff" stroke-width="3" fill="none"/><rect x="48.5" y="0" width="3" height="10" fill="#f5c542"/></svg>'};
+const MK='<svg viewBox="0 0 128 128" width="100%" height="100%"><circle cx="64" cy="64" r="64" fill="#3a9cf5"/><circle cx="64" cy="82" r="33" fill="#ff5a3c"/><path d="M0 82H128V128H0Z" fill="#1f6fbf"/><g transform="translate(68 50) rotate(-28) scale(.64)"><path d="M-62 0C-62-7-50-9-40-9L48-9C60-9 70-4 70 0C70 4 60 9 48 9L-40 9C-50 9-62 7-62 0Z M2-7L-22-52L-6-52L32-7Z M2 7L-22 52L-6 52L32 7Z M-48-6L-60-28L-48-28L-34-6Z" fill="#fff"/></g></svg>';
+const banner=(o,big)=>{const k=nk(o.p[0]);return `<div class="ban t-${o.t}${big?' big':''}" aria-hidden="${big?'false':'true'}"><div class="ban-top"><span class="ban-mk">${MK}</span><span>horizonmobilite.xyz</span></div><div class="ban-txt"><span class="ban-type">${esc(ty(o.t))}</span><strong class="ban-name">${esc(o.n)}</strong><span class="ban-lv">${o.niv.map(n=>esc(lv(n))).join(' · ')} — ${o.p.map(p=>esc(cn(p))).join(', ')}</span></div><span class="ban-pub c-${o.c}">${esc(CIB(o.c))}</span><div class="ban-art"><span class="ban-land">${ART[k]||''}</span><span class="ban-flags">${o.p.map(p=>FL[nk(p)]?`<span class="flag">${FL[nk(p)]}</span>`:'').join('')}</span></div></div>`};
 const flag=(k,c)=>FL[k]?`<span class="flag ${c||''}" role="img" aria-label="${esc(cn(H.pays[k].n))}">${FL[k]}</span>`:'';
 const OPPS=H.opps.map(O);
-const card=o=>`<a class="opp" href="opportunite.html#${o.id}"><div class="meta"><span class="t">${esc(ty(o.t))}</span><span class="c-${o.c}">${esc(CIB(o.c))}</span><span>${o.p.map(p=>esc(cn(p))).join(' · ')}</span></div><h3>${esc(o.n)}</h3><p>${o.niv.map(n=>esc(lv(n))).join(', ')}</p><span class="go">${esc(tr('common.see'))}</span></a>`;
+const card=o=>`<a class="opp" href="opportunite.html#${o.id}">${banner(o)}<div class="meta"><span class="t">${esc(ty(o.t))}</span><span class="c-${o.c}">${esc(CIB(o.c))}</span><span>${o.p.map(p=>esc(cn(p))).join(' · ')}</span></div><h3>${esc(o.n)}</h3><p>${o.niv.map(n=>esc(lv(n))).join(', ')}</p><span class="go">${esc(tr('common.see'))}</span></a>`;
 const setTitle=s=>{document.title=s+' – Horizon Mobilité'};
 
 /* textes fixes */
@@ -125,7 +133,7 @@ if(page==='opportunite'){
   const show=()=>{
     const id=location.hash.slice(1),o=OPPS.find(x=>x.id===id)||OPPS[0];
     setTitle(o.n);
-    $('oNom').textContent=o.n;$('oDesc').textContent=o.d;
+    $('oNom').textContent=o.n;$('oDesc').textContent=o.d;$('oBan').innerHTML=banner(o,true);
     $('oType').textContent=ty(o.t);$('oPays').textContent=o.p.map(cn).join(', ');$('oPour').textContent=CIB(o.c);
     $('oNiv').innerHTML=o.niv.map(n=>`<a href="niveau.html#${nk(n)}" style="color:var(--coral)">${esc(lv(n))}</a>`).join(', ');
     $('oLien').href=o.u;

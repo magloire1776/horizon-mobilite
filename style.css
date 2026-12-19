@@ -161,3 +161,24 @@ html.hc :focus-visible{outline:4px solid #ffe600}
 .ptitle{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.ptitle h1{margin:0}
 #pFlag:empty{display:none}
 .ptitle{margin-bottom:12px}
+.opp{overflow:hidden}
+.opp .ban{margin:-20px -20px 6px}
+.ban{container-type:inline-size;position:relative;aspect-ratio:1.9/1;overflow:hidden;color:#fff;background:linear-gradient(135deg,#2f8ee8,#8ccfff);display:block}
+.ban.t-Conférence{background:linear-gradient(135deg,#e2553a,#ffb08c)}
+.ban.t-Stage{background:linear-gradient(135deg,#118a63,#7fdcb7)}
+.ban.big{border-radius:18px}
+.ban::after{content:"";position:absolute;right:-12%;bottom:-38%;width:62%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.18)}
+.ban-top{position:absolute;left:5%;top:6%;display:flex;align-items:center;gap:2cqw;font:600 3.2cqw/1 Inter,sans-serif;opacity:.95}
+.ban-mk{width:6.5cqw;height:6.5cqw;display:inline-block}
+.ban-txt{position:absolute;left:5%;top:21%;width:60%;display:flex;flex-direction:column;gap:1.6cqw}
+.ban-type{font:800 3.4cqw/1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;background:rgba(0,0,0,.2);align-self:flex-start;padding:1.2cqw 2cqw;border-radius:99px}
+.ban-name{font:800 5.6cqw/1.1 Sora,sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 2px 8px rgba(0,0,0,.18)}
+.ban-lv{font:600 3.3cqw/1.25 Inter,sans-serif;opacity:.95}
+.ban-pub{position:absolute;left:5%;bottom:7%;font:700 3.3cqw/1 Inter,sans-serif;padding:1.6cqw 2.6cqw;border-radius:99px;background:#fff;color:#0f1b2d}
+.ban-pub.c-togo{background:#006a4e;color:#fff}.ban-pub.c-afrique{background:#ffce00;color:#1a1a1a}
+.ban-art{position:absolute;right:5%;top:16%;width:30%;height:76%;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.ban-land{width:100%;height:68%;display:flex;justify-content:center;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}.ban-land svg{height:100%;width:auto}
+.ban-flags{display:flex;gap:2cqw}.ban-flags .flag{height:8cqw;border-radius:1cqw}
+.ban *{position:relative}.ban .ban-top,.ban .ban-txt,.ban .ban-pub,.ban .ban-art{position:absolute;z-index:1}
+html.hc .ban{background:#000!important;border:2px solid #fff}
+.ban-name{-webkit-line-clamp:2}.ban.big .ban-name{-webkit-line-clamp:3}
