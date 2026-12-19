@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Destination – Horizon Mobilité</title>
+<meta name="claude:search" content="Page d'une destination (Canada, France, Belgique ou Suisse) pour une agence de mobilité : voies d'entrée, opportunités liées et lien officiel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="pays">
+<nav><div class="wrap"><a class="logo" href="index.html"><i></i>Horizon Mobilité</a><div class="links"><a href="index.html">Accueil</a><a href="destinations.html" aria-current=page>Destinations</a><a href="opportunites.html">Opportunités</a><a href="entree-express.html">Entrée express</a><a href="services.html">Services</a><a href="contact.html">Contact</a></div></div></nav>
+<main>
+
+<header class="pagehead band"><div class="wrap"><div class="crumb"><a href="destinations.html">Destinations</a> › <span id="pNom2"></span></div><h1 id="pNom"></h1><p id="pIntro"></p></div></header>
+<section class="band"><div class="wrap">
+  <h2>Les voies d'entrée</h2>
+  <div class="tiles" id="pVoies"></div>
+  <h2 style="margin-top:48px">Opportunités dans ce pays</h2>
+  <div class="opps" id="pOpps" style="margin-top:20px"></div>
+  <div class="actions" style="margin-top:28px"><a class="btn" id="pContact" href="contact.html">Être accompagné</a><a class="btn line" id="pLien" href="#"></a></div>
+  <h3 style="margin-top:40px">Autres destinations</h3>
+  <div class="filters" id="pOther"></div>
+</div></section>
+<script>addEventListener('DOMContentLoaded',()=>{const f=()=>{const n=document.getElementById('pNom');document.getElementById('pNom2').textContent=n.textContent};new MutationObserver(f).observe(document.getElementById('pNom'),{childList:true});f()})</script>
+</main>
+<footer class="band"><div class="wrap">
+  <a class="logo" href="index.html"><i></i>Horizon Mobilité</a>
+  <p>Agence de voyage et de mobilité internationale basée à Lomé (Togo), au service des voyageurs de tous les pays. Nous ne sommes affiliés à aucun gouvernement : les décisions de visa, d'admission et d'immigration appartiennent aux autorités et aux établissements concernés.</p>
+  <p>Au Canada, seuls les représentants autorisés (consultants réglementés CRIC, avocats, notaires du Québec) peuvent être rémunérés pour des conseils en immigration. Nous travaillons avec eux pour cette partie.</p>
+</div></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

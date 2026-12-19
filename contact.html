@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact – Horizon Mobilité</title>
+<meta name="claude:search" content="Formulaire de contact d'une agence de mobilité basée à Lomé : nom, e-mail, pays de résidence, pays visé, projet et message à copier.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="contact">
+<nav><div class="wrap"><a class="logo" href="index.html"><i></i>Horizon Mobilité</a><div class="links"><a href="index.html">Accueil</a><a href="destinations.html">Destinations</a><a href="opportunites.html">Opportunités</a><a href="entree-express.html">Entrée express</a><a href="services.html">Services</a><a href="contact.html" aria-current=page>Contact</a></div></div></nav>
+<main>
+<header class="pagehead band"><div class="wrap"><h1>Parlons de votre projet</h1><p>Décrivez votre objectif : nous revenons vers vous avec les options adaptées à votre profil.</p></div></header>
+<section class="band"><div class="wrap contact">
+  <div>
+    <p><b>Bureau :</b> Lomé, Togo — accompagnement à distance partout dans le monde<br><b>E-mail :</b> contact@horizon-mobilite.example<br><b>WhatsApp :</b> +228 555 0100</p>
+    <p class="note">Coordonnées d'exemple, à remplacer par les vôtres.</p>
+  </div>
+  <form id="f">
+    <div class="row">
+      <label>Nom complet<input id="nom" required autocomplete="name"></label>
+      <label>E-mail<input id="mail" type="email" required autocomplete="email"></label>
+    </div>
+    <label>Pays de résidence<input id="res" placeholder="Togo, Bénin, Russie…" autocomplete="country-name"></label>
+    <div class="row">
+      <label>Pays visé<select id="pays"><option>Canada</option><option>France</option><option>Belgique</option><option>Suisse</option><option>Je ne sais pas encore</option></select></label>
+      <label>Projet<select id="projet"><option>Études / admission</option><option>Bourse d'études</option><option>Stage</option><option>Conférence</option><option>Entrée express</option><option>Voyage / billet / visa visiteur</option></select></label>
+    </div>
+    <label>Votre message<textarea id="msg" placeholder="Niveau d'études, diplôme, langues, calendrier…"></textarea></label>
+    <button class="btn" type="submit">Préparer ma demande</button>
+    <div id="ok" role="status"><b>Votre demande est prête.</b> Copiez-la et envoyez-la par e-mail ou WhatsApp.<pre id="okTxt"></pre><button class="btn" type="button" id="copy">Copier le message</button></div>
+  </form>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <a class="logo" href="index.html"><i></i>Horizon Mobilité</a>
+  <p>Agence de voyage et de mobilité internationale basée à Lomé (Togo), au service des voyageurs de tous les pays. Nous ne sommes affiliés à aucun gouvernement : les décisions de visa, d'admission et d'immigration appartiennent aux autorités et aux établissements concernés.</p>
+  <p>Au Canada, seuls les représentants autorisés (consultants réglementés CRIC, avocats, notaires du Québec) peuvent être rémunérés pour des conseils en immigration. Nous travaillons avec eux pour cette partie.</p>
+</div></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
