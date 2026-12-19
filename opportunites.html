@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Opportunités – Horizon Mobilité</title>
-<meta name="claude:search" content="Liste filtrable de bourses d'études, conférences et stages au Canada, en France, en Belgique et en Suisse ; chaque fiche ouvre sa propre page.">
+<meta name="claude:search" content="Portail des bourses, conférences et stages d'une agence de mobilité, classés par niveau d'études (Licence, Master, Doctorat, PostDoc) avec une sélection spéciale Togo et Afrique.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -12,13 +12,14 @@
 <body data-page="opportunites">
 <nav><div class="wrap"><a class="logo" href="index.html"><i></i>Horizon Mobilité</a><div class="links"><a href="index.html">Accueil</a><a href="destinations.html">Destinations</a><a href="opportunites.html" aria-current=page>Opportunités</a><a href="entree-express.html">Entrée express</a><a href="services.html">Services</a><a href="contact.html">Contact</a></div></div></nav>
 <main>
-<header class="pagehead band"><div class="wrap"><h1>Bourses, conférences et stages</h1><p>Filtrez par type et par pays, puis ouvrez une fiche pour le détail et le lien officiel.</p></div></header>
-<section class="band"><div class="wrap">
-  <div class="filters" id="typeF"></div>
-  <div class="filters" id="paysF"><input class="search" id="q" type="search" placeholder="Rechercher (doctorat, recherche, ONU…)" aria-label="Rechercher une opportunité"></div>
-  <div class="opps" id="oppList"></div>
-  <p class="note">Liste de départ : dates limites, montants et critères changent chaque année. Vérifiez toujours sur le site officiel avant de candidater.</p>
+<header class="pagehead band"><div class="wrap"><h1>Bourses, conférences et stages</h1><p>Choisissez votre niveau d'études. Chaque page présente les bourses puis les conférences, en commençant par celles réservées aux Togolais et aux Africains.</p></div></header>
+<section class="band"><div class="wrap"><h2>Par niveau d'études</h2><div class="tiles" id="lvlList"></div></div></section>
+<section class="band togo"><div class="wrap">
+  <h2>Sélection spéciale Togo et Afrique</h2>
+  <p class="lead">Programmes réservés aux étudiants togolais ou aux candidats de pays africains.</p>
+  <div class="opps" id="togoList" style="margin-top:22px"></div>
 </div></section>
+<section class="band"><div class="wrap"><p class="note">Liste de départ : dates limites, montants et critères changent chaque année. Vérifiez toujours sur le site officiel avant de candidater.</p></div></section>
 </main>
 <footer class="band"><div class="wrap">
   <a class="logo" href="index.html"><i></i>Horizon Mobilité</a>
