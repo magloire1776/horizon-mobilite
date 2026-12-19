@@ -15,6 +15,13 @@ const lv=n=>tr('lv.'+n),cn=p=>tr('c.'+p),ty=t=>tr('type.'+t);
 const CIB=c=>tr('cib.'+c),ORD={togo:0,afrique:1,tous:2};
 const nk=n=>n.toLowerCase();
 const sortC=a=>a.slice().sort((x,y)=>ORD[x.c]-ORD[y.c]);
+const FL={
+canada:'<svg viewBox="0 0 40 20"><rect width="40" height="20" fill="#fff"/><rect width="10" height="20" fill="#d52b1e"/><rect x="30" width="10" height="20" fill="#d52b1e"/><path transform="translate(20 10.4) scale(.15) translate(-50 -52)" fill="#d52b1e" d="M50 5L58 22L68 17L64 42L78 30L82 38L96 35L90 50L96 55L72 72L76 80L53 77L53 97L47 97L47 77L24 80L28 72L4 55L10 50L4 35L18 38L22 30L36 42L32 17L42 22Z"/></svg>',
+france:'<svg viewBox="0 0 3 2"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></svg>',
+belgique:'<svg viewBox="0 0 15 13"><rect width="5" height="13" fill="#000"/><rect x="5" width="5" height="13" fill="#fdda24"/><rect x="10" width="5" height="13" fill="#ef3340"/></svg>',
+suisse:'<svg viewBox="0 0 32 32"><rect width="32" height="32" fill="#da291c"/><rect x="13" y="6" width="6" height="20" fill="#fff"/><rect x="6" y="13" width="20" height="6" fill="#fff"/></svg>',
+russie:'<svg viewBox="0 0 9 6"><rect width="9" height="2" fill="#fff"/><rect y="2" width="9" height="2" fill="#0039a6"/><rect y="4" width="9" height="2" fill="#d52b1e"/></svg>'};
+const flag=(k,c)=>FL[k]?`<span class="flag ${c||''}" role="img" aria-label="${esc(cn(H.pays[k].n))}">${FL[k]}</span>`:'';
 const OPPS=H.opps.map(O);
 const card=o=>`<a class="opp" href="opportunite.html#${o.id}"><div class="meta"><span class="t">${esc(ty(o.t))}</span><span class="c-${o.c}">${esc(CIB(o.c))}</span><span>${o.p.map(p=>esc(cn(p))).join(' · ')}</span></div><h3>${esc(o.n)}</h3><p>${o.niv.map(n=>esc(lv(n))).join(', ')}</p><span class="go">${esc(tr('common.see'))}</span></a>`;
 const setTitle=s=>{document.title=s+' – Horizon Mobilité'};
@@ -64,20 +71,20 @@ applyA();
 
 /* pages */
 if(page==='destinations'){
-  $('destList').innerHTML=Object.keys(H.pays).map(k=>{const d=P(k);return `<a class="tile" href="pays.html#${k}"><span style="color:var(--coral);font-weight:600;font-size:14px">${esc(d.t)}</span><h3>${esc(cn(d.n))}</h3><p>${esc(d.intro)}</p><span class="go">${esc(tr('common.discover'))}</span></a>`}).join('');
+  $('destList').innerHTML=Object.keys(H.pays).map(k=>{const d=P(k);return `<a class="tile" href="pays.html#${k}">${flag(k,'sm')}<span style="color:var(--coral);font-weight:600;font-size:14px">${esc(d.t)}</span><h3>${esc(cn(d.n))}</h3><p>${esc(d.intro)}</p><span class="go">${esc(tr('common.discover'))}</span></a>`}).join('');
 }
 
 if(page==='pays'){
   const show=()=>{
     const k0=(location.hash||'#canada').slice(1),k=H.pays[k0]?k0:'canada',d=P(k),name=cn(d.n);
     setTitle(name);
-    $('pNom').textContent=name;$('pNom2').textContent=name;$('pIntro').textContent=d.intro;
+    $('pNom').textContent=name;$('pFlag').innerHTML=flag(k,'lg');$('pNom2').textContent=name;$('pIntro').textContent=d.intro;
     $('pVoiesT').textContent=tr(d.seul?'pays.publish':'pays.voies');
     $('pVoies').innerHTML=d.voies.map(v=>`<div class="tile"><h3>${esc(v[0])}</h3><p>${esc(v[1])}</p></div>`).join('');
     $('pOpps').innerHTML=sortC(OPPS.filter(o=>o.p.includes(d.n))).map(card).join('');
     $('pLien').href=H.pays[k].lien[1];$('pLien').textContent=d.lien[0];
     $('pContact').href='contact.html#'+k;$('pContact').textContent=tr(d.seul?'common.ask':'common.help');
-    $('pOther').innerHTML=Object.keys(H.pays).filter(x=>x!==k).map(x=>`<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none" href="pays.html#${x}">${esc(cn(H.pays[x].n))}</a>`).join('');
+    $('pOther').innerHTML=Object.keys(H.pays).filter(x=>x!==k).map(x=>`<a class="chip" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none" href="pays.html#${x}">${flag(x,'xs')}${esc(cn(H.pays[x].n))}</a>`).join('');
     scrollTo(0,0);
   };
   addEventListener('hashchange',show);show();

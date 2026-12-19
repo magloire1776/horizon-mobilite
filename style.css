@@ -155,3 +155,9 @@ html.hc .opp .meta span{background:#fff!important;color:#000!important}
 html.hc .hero svg{filter:contrast(1.2)}
 html.hc :focus-visible{outline:4px solid #ffe600}
 .flags a{text-decoration:none;color:inherit}
+.flag{display:inline-flex;flex:none;line-height:0;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.18),0 4px 12px rgba(0,0,0,.15)}
+.flag svg{height:100%;width:auto;display:block}
+.flag.lg{height:clamp(44px,7vw,68px)}.flag.sm{height:32px;margin-bottom:6px;align-self:flex-start}.flag.xs{height:18px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.ptitle{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.ptitle h1{margin:0}
+#pFlag:empty{display:none}
+.ptitle{margin-bottom:12px}
