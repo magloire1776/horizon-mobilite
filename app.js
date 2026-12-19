@@ -1,27 +1,83 @@
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const $=i=>document.getElementById(i),H=window.HM,page=document.body.dataset.page;
-const slug=p=>p.toLowerCase();
-const CIB={togo:'Spécial Togo',afrique:'Pour l\'Afrique',tous:'Toutes nationalités'},ORD={togo:0,afrique:1,tous:2};
+const $=i=>document.getElementById(i);
+const LANGS=['fr','en','es','ru','pt'];
+let L='fr';try{L=localStorage.getItem('hm-lang')||'fr'}catch(e){}
+if(!LANGS.includes(L))L='fr';
+
+const boot=()=>{
+const H=window.HM,X=(window.HM_LANG&&window.HM_LANG[L])||{},page=document.body.dataset.page;
+const tr=(k,v)=>{let s=(X.ui&&X.ui[k])||window.HM_UI[k]||k;if(v)for(const a in v)s=s.split('{'+a+'}').join(v[a]);return s};
+const P=k=>Object.assign({},H.pays[k],(X.pays&&X.pays[k])||{});
+const O=o=>{const x=X.opps&&X.opps[o.id];return x?Object.assign({},o,{n:x[0]||o.n,d:x[1]||o.d}):o};
+const NI=k=>(X.niveaux&&X.niveaux[k])||H.niveaux[k].intro;
+const lv=n=>tr('lv.'+n),cn=p=>tr('c.'+p),ty=t=>tr('type.'+t);
+const CIB=c=>tr('cib.'+c),ORD={togo:0,afrique:1,tous:2};
 const nk=n=>n.toLowerCase();
 const sortC=a=>a.slice().sort((x,y)=>ORD[x.c]-ORD[y.c]);
-const card=o=>`<a class="opp" href="opportunite.html#${o.id}"><div class="meta"><span class="t">${esc(o.t)}</span><span class="c-${o.c}">${CIB[o.c]}</span><span>${o.p.map(esc).join(' · ')}</span></div><h3>${esc(o.n)}</h3><p>${o.niv.map(esc).join(', ')}</p><span class="go">Voir la fiche</span></a>`;
+const OPPS=H.opps.map(O);
+const card=o=>`<a class="opp" href="opportunite.html#${o.id}"><div class="meta"><span class="t">${esc(ty(o.t))}</span><span class="c-${o.c}">${esc(CIB(o.c))}</span><span>${o.p.map(p=>esc(cn(p))).join(' · ')}</span></div><h3>${esc(o.n)}</h3><p>${o.niv.map(n=>esc(lv(n))).join(', ')}</p><span class="go">${esc(tr('common.see'))}</span></a>`;
+const setTitle=s=>{document.title=s+' – Horizon Mobilité'};
 
+/* textes fixes */
+document.documentElement.lang=L;
+document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=tr(e.dataset.i)});
+document.querySelectorAll('[data-ip]').forEach(e=>{e.placeholder=tr(e.dataset.ip);e.setAttribute('aria-label',tr(e.dataset.ip))});
+const tt=document.querySelector('title[data-t]');if(tt)setTitle(tr(tt.dataset.t));
+if(page==='index')document.title='Horizon Mobilité';
+
+/* langue */
+const ls=$('lang');ls.value=L;
+ls.addEventListener('change',()=>{try{localStorage.setItem('hm-lang',ls.value)}catch(e){}location.reload()});
+
+/* accessibilité */
+let A={};try{A=JSON.parse(localStorage.getItem('hm-a11y')||'{}')}catch(e){}
+const root=document.documentElement,panel=$('a11yPanel'),btn=$('a11yBtn');
+const applyA=()=>{
+  if(A.z&&A.z!=='1')root.dataset.zoom=A.z;else delete root.dataset.zoom;
+  root.classList.toggle('hc',!!A.hc);root.classList.toggle('ul',!!A.ul);root.classList.toggle('rm',!!A.rm);
+  $('aHc').checked=!!A.hc;$('aUl').checked=!!A.ul;$('aRm').checked=!!A.rm;
+  panel.querySelectorAll('[data-z]').forEach(b=>b.setAttribute('aria-pressed',(A.z||'1')===b.dataset.z));
+  try{localStorage.setItem('hm-a11y',JSON.stringify(A))}catch(e){}
+};
+btn.addEventListener('click',()=>{const o=panel.hidden;panel.hidden=!o;btn.setAttribute('aria-expanded',o);if(o)panel.querySelector('button').focus()});
+$('aClose').addEventListener('click',()=>{panel.hidden=true;btn.setAttribute('aria-expanded',false);btn.focus()});
+panel.addEventListener('keydown',e=>{if(e.key==='Escape')$('aClose').click()});
+panel.querySelectorAll('[data-z]').forEach(b=>b.addEventListener('click',()=>{A.z=b.dataset.z;applyA()}));
+$('aHc').addEventListener('change',e=>{A.hc=e.target.checked;applyA()});
+$('aUl').addEventListener('change',e=>{A.ul=e.target.checked;applyA()});
+$('aRm').addEventListener('change',e=>{A.rm=e.target.checked;applyA()});
+$('aReset').addEventListener('click',()=>{A={};applyA();stopRead()});
+const VL={fr:'fr-FR',en:'en-US',es:'es-ES',ru:'ru-RU',pt:'pt-PT'};
+const stopRead=()=>{try{speechSynthesis.cancel()}catch(e){}};
+$('aStop').addEventListener('click',stopRead);
+$('aRead').addEventListener('click',()=>{
+  if(!('speechSynthesis' in window)){$('aMsg').textContent=tr('a11y.noVoice');return}
+  stopRead();
+  const txt=$('main').innerText.replace(/\s+/g,' ').trim();
+  const parts=txt.match(/[^.!?…:]+[.!?…:]*/g)||[txt];
+  const voice=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(L));
+  parts.forEach(p=>{const u=new SpeechSynthesisUtterance(p.trim());u.lang=VL[L];if(voice)u.voice=voice;u.rate=.95;speechSynthesis.speak(u)});
+});
+addEventListener('pagehide',stopRead);
+applyA();
+
+/* pages */
 if(page==='destinations'){
-  $('destList').innerHTML=Object.entries(H.pays).map(([k,d])=>`<a class="tile" href="pays.html#${k}"><span class="tag" style="color:var(--coral);font-weight:600;font-size:14px">${d.t}</span><h3>${d.n}</h3><p>${d.intro}</p><span class="go">Découvrir</span></a>`).join('');
+  $('destList').innerHTML=Object.keys(H.pays).map(k=>{const d=P(k);return `<a class="tile" href="pays.html#${k}"><span style="color:var(--coral);font-weight:600;font-size:14px">${esc(d.t)}</span><h3>${esc(cn(d.n))}</h3><p>${esc(d.intro)}</p><span class="go">${esc(tr('common.discover'))}</span></a>`}).join('');
 }
 
 if(page==='pays'){
   const show=()=>{
-    const k=(location.hash||'#canada').slice(1),d=H.pays[k]||H.pays.canada;
-    document.title=d.n+' – Horizon Mobilité';
-    $('pNom').textContent=d.n;$('pIntro').textContent=d.intro;
-    $('pVoies').innerHTML=d.voies.map(v=>`<div class="tile"><h3>${v[0]}</h3><p>${v[1]}</p></div>`).join('');
-    const os=sortC(H.opps.filter(o=>o.p.includes(d.n)));
-    $('pOpps').innerHTML=os.map(card).join('');
-    $('pLien').href=d.lien[1];$('pLien').textContent=d.lien[0];
-    $('pContact').href='contact.html#'+k;$('pContact').textContent=d.seul?'Poser une question':'Être accompagné';$('pVoiesT').textContent=d.seul?'Ce que nous publions':'Les voies d\'entrée';
-    $('pOther').innerHTML=Object.entries(H.pays).filter(([x])=>x!==k).map(([x,o])=>`<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none" href="pays.html#${x}">${o.n}</a>`).join('');
+    const k0=(location.hash||'#canada').slice(1),k=H.pays[k0]?k0:'canada',d=P(k),name=cn(d.n);
+    setTitle(name);
+    $('pNom').textContent=name;$('pNom2').textContent=name;$('pIntro').textContent=d.intro;
+    $('pVoiesT').textContent=tr(d.seul?'pays.publish':'pays.voies');
+    $('pVoies').innerHTML=d.voies.map(v=>`<div class="tile"><h3>${esc(v[0])}</h3><p>${esc(v[1])}</p></div>`).join('');
+    $('pOpps').innerHTML=sortC(OPPS.filter(o=>o.p.includes(d.n))).map(card).join('');
+    $('pLien').href=H.pays[k].lien[1];$('pLien').textContent=d.lien[0];
+    $('pContact').href='contact.html#'+k;$('pContact').textContent=tr(d.seul?'common.ask':'common.help');
+    $('pOther').innerHTML=Object.keys(H.pays).filter(x=>x!==k).map(x=>`<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none" href="pays.html#${x}">${esc(cn(H.pays[x].n))}</a>`).join('');
     scrollTo(0,0);
   };
   addEventListener('hashchange',show);show();
@@ -29,28 +85,29 @@ if(page==='pays'){
 
 if(page==='opportunites'){
   const cnt=k=>k==='stages'?H.opps.filter(o=>o.t==='Stage').length:H.opps.filter(o=>o.t!=='Stage'&&o.niv.includes(H.niveaux[k].n)).length;
-  $('lvlList').innerHTML=Object.entries(H.niveaux).map(([k,v])=>`<a class="tile" href="niveau.html#${k}"><h3>${v.n}</h3><p>${v.intro}</p><span class="go">${cnt(k)} opportunités</span></a>`).join('');
-  $('togoList').innerHTML=sortC(H.opps.filter(o=>o.c!=='tous')).map(card).join('');
-  addEventListener('claude:export',e=>e.detail.setRows('#togoList',H.opps.map(o=>({Opportunité:o.n,Type:o.t,Pays:o.p.join(', '),Niveaux:o.niv.join(', '),Public:CIB[o.c],Description:o.d,Lien:o.u}))));
+  $('lvlList').innerHTML=Object.keys(H.niveaux).map(k=>`<a class="tile" href="niveau.html#${k}"><h3>${esc(lv(H.niveaux[k].n))}</h3><p>${esc(NI(k))}</p><span class="go">${esc(tr('common.count',{n:cnt(k)}))}</span></a>`).join('');
+  $('togoList').innerHTML=sortC(OPPS.filter(o=>o.c!=='tous')).map(card).join('');
+  addEventListener('claude:export',e=>e.detail.setRows('#togoList',OPPS.map(o=>({[tr('opp.brief')]:o.n,[tr('opp.type')]:ty(o.t),[tr('opp.country')]:o.p.map(cn).join(', '),[tr('opp.levels')]:o.niv.map(lv).join(', '),[tr('opp.public')]:CIB(o.c),Description:o.d,Lien:o.u}))));
 }
 
 if(page==='niveau'){
-  let st={p:'Tous pays',c:'all',q:''};
-  try{Object.assign(st,JSON.parse(localStorage.getItem('hm-n')||'{}'))}catch(e){}
-  const pays=['Tous pays','Canada','France','Belgique','Suisse','Russie'],cib=[['all','Tous les publics'],['togo','Spécial Togo'],['afrique','Pour l\'Afrique']];
-  $('paysF').insertAdjacentHTML('afterbegin',pays.map(x=>`<button class="chip" data-p="${x}">${x}</button>`).join('')+cib.map(([k,t])=>`<button class="chip" data-c="${k}">${t}</button>`).join(''));
+  let st={p:'all',c:'all',q:''};
+  try{Object.assign(st,JSON.parse(localStorage.getItem('hm-n2')||'{}'))}catch(e){}
+  const pays=['Canada','France','Belgique','Suisse','Russie'];
+  $('paysF').insertAdjacentHTML('afterbegin',`<button class="chip" data-p="all">${esc(tr('common.allCountries'))}</button>`+pays.map(x=>`<button class="chip" data-p="${x}">${esc(cn(x))}</button>`).join('')+[['all','common.allPublic'],['togo','cib.togo'],['afrique','cib.afrique']].map(([k,t])=>`<button class="chip" data-c="${k}">${esc(tr(t))}</button>`).join(''));
   $('q').value=st.q||'';
-  const sec=(title,arr)=>`<h2 style="margin-top:36px">${title} <span style="color:var(--mute);font-size:.6em">${arr.length}</span></h2>`+(arr.length?`<div class="opps" style="margin-top:16px">${arr.map(card).join('')}</div>`:'<div class="empty">Rien pour ce filtre pour le moment.</div>');
+  const sec=(t,arr)=>`<h2 style="margin-top:36px">${esc(tr('sec.'+t))} <span style="color:var(--mute);font-size:.6em">${arr.length}</span></h2>`+(arr.length?`<div class="opps" style="margin-top:16px">${arr.map(card).join('')}</div>`:`<div class="empty">${esc(tr('common.none'))}</div>`);
   const draw=()=>{
-    const k=(location.hash||'#licence').slice(1),L=H.niveaux[k]||H.niveaux.licence,key=H.niveaux[k]?k:'licence';
-    document.title=L.n+' – Horizon Mobilité';
-    $('nNom').textContent=key==='stages'?'Stages':'Bourses et conférences – '+L.n;$('nIntro').textContent=L.intro;
-    $('lvlTabs').innerHTML=Object.entries(H.niveaux).map(([x,v])=>`<a href="niveau.html#${x}"${x===key?' aria-current="page"':''}>${v.n}</a>`).join('');
-    const f=H.opps.filter(o=>(key==='stages'?o.t==='Stage':o.t!=='Stage'&&o.niv.includes(L.n))&&(st.p==='Tous pays'||o.p.includes(st.p))&&(st.c==='all'||o.c===st.c)&&(o.n+' '+o.d).toLowerCase().includes((st.q||'').toLowerCase()));
-    $('nList').innerHTML=key==='stages'?sec('Stages',sortC(f)):sec('Bourses',sortC(f.filter(o=>o.t==='Bourse')))+sec('Conférences',sortC(f.filter(o=>o.t==='Conférence')));
+    const k0=(location.hash||'#licence').slice(1),key=H.niveaux[k0]?k0:'licence',Lv=H.niveaux[key];
+    const name=key==='stages'?tr('sec.Stage'):tr('niv.title',{n:lv(Lv.n)});
+    setTitle(key==='stages'?tr('sec.Stage'):lv(Lv.n));
+    $('nNom').textContent=name;$('nIntro').textContent=NI(key);
+    $('lvlTabs').innerHTML=Object.keys(H.niveaux).map(x=>`<a href="niveau.html#${x}"${x===key?' aria-current="page"':''}>${esc(lv(H.niveaux[x].n))}</a>`).join('');
+    const f=OPPS.filter(o=>(key==='stages'?o.t==='Stage':o.t!=='Stage'&&o.niv.includes(Lv.n))&&(st.p==='all'||o.p.includes(st.p))&&(st.c==='all'||o.c===st.c)&&(o.n+' '+o.d).toLowerCase().includes((st.q||'').toLowerCase()));
+    $('nList').innerHTML=key==='stages'?sec('Stage',sortC(f)):sec('Bourse',sortC(f.filter(o=>o.t==='Bourse')))+sec('Conférence',sortC(f.filter(o=>o.t==='Conférence')));
     document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===st.p));
     document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===st.c));
-    try{localStorage.setItem('hm-n',JSON.stringify(st))}catch(e){}
+    try{localStorage.setItem('hm-n2',JSON.stringify(st))}catch(e){}
   };
   $('paysF').addEventListener('click',e=>{const b=e.target.closest('[data-p],[data-c]');if(!b)return;if(b.dataset.p)st.p=b.dataset.p;else st.c=b.dataset.c;draw()});
   $('q').addEventListener('input',()=>{st.q=$('q').value;draw()});
@@ -59,32 +116,48 @@ if(page==='niveau'){
 
 if(page==='opportunite'){
   const show=()=>{
-    const id=location.hash.slice(1),o=H.opps.find(x=>x.id===id)||H.opps[0];
-    document.title=o.n+' – Horizon Mobilité';
+    const id=location.hash.slice(1),o=OPPS.find(x=>x.id===id)||OPPS[0];
+    setTitle(o.n);
     $('oNom').textContent=o.n;$('oDesc').textContent=o.d;
-    $('oType').textContent=o.t;$('oPays').textContent=o.p.join(', ');$('oPour').textContent=CIB[o.c];
-    $('oNiv').innerHTML=o.niv.map(n=>`<a href="niveau.html#${nk(n)}" style="color:var(--coral)">${esc(n)}</a>`).join(', ');
+    $('oType').textContent=ty(o.t);$('oPays').textContent=o.p.map(cn).join(', ');$('oPour').textContent=CIB(o.c);
+    $('oNiv').innerHTML=o.niv.map(n=>`<a href="niveau.html#${nk(n)}" style="color:var(--coral)">${esc(lv(n))}</a>`).join(', ');
     $('oLien').href=o.u;
-    $('oPaysLien').innerHTML=o.p.map(p=>`<a href="pays.html#${nk(p)}" style="color:var(--coral);font-weight:600">Tout sur ${esc(p)}</a>`).join('<br>');
+    $('oPaysLien').innerHTML=o.p.map(p=>`<a href="pays.html#${nk(p)}" style="color:var(--coral);font-weight:600">${esc(tr('opp.about',{p:cn(p)}))}</a>`).join('<br>');
     $('oContact').href='contact.html#'+o.id;
-    $('oMore').innerHTML=sortC(H.opps.filter(x=>x.id!==o.id&&x.t===o.t&&x.niv.some(n=>o.niv.includes(n)))).slice(0,3).map(card).join('');
+    $('oMore').innerHTML=sortC(OPPS.filter(x=>x.id!==o.id&&x.t===o.t&&x.niv.some(n=>o.niv.includes(n)))).slice(0,3).map(card).join('');
     scrollTo(0,0);
   };
   addEventListener('hashchange',show);show();
 }
 
+if(page==='entree-express'){
+  const S=X.steps||H.steps,Pg=X.progs||H.progs;
+  $('eeSteps').innerHTML=S.map((s,i)=>`<li><b>${i+1}</b><div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div></li>`).join('');
+  $('eeProgs').innerHTML=Pg.map(p=>`<div class="prog"><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`).join('');
+}
+
+if(page==='services'){
+  const V=H.svc.map((v,i)=>X.svc&&X.svc[i]?[X.svc[i][0],X.svc[i][1],v[2]]:v);
+  $('svcList').innerHTML=V.map(v=>`<a href="${v[2]}" style="text-decoration:none"><div style="height:100%"><h3>${esc(v[0])}</h3><p>${esc(v[1])}</p></div></a>`).join('');
+}
+
 if(page==='contact'){
-  const k=location.hash.slice(1),o=H.opps.find(x=>x.id===k),pk=H.pays[k]||(o&&H.pays[nk(o.p[0])]);
+  const k=location.hash.slice(1),o=OPPS.find(x=>x.id===k),pk=H.pays[k]||(o&&H.pays[nk(o.p[0])]);
   if(pk)$('pays').value=pk.n;
   if(k==='entree-express')$('projet').value='Entrée express';
-  if(o){$('projet').value=o.t==='Bourse'?'Bourse d\'études':o.t;if($('niveau'))$('niveau').value=o.niv[0];if(!$('msg').value)$('msg').value='Je suis intéressé(e) par : '+o.n+'.\n';}
+  if(o){$('projet').value=o.t==='Bourse'?'Bourse d\'études':o.t;$('niveau').value=o.niv[0];if(!$('msg').value)$('msg').value=tr('m.interest',{n:o.n})+'\n';}
   const ok=$('ok'),okT=$('okTxt');
+  const sel=i=>$(i).selectedOptions[0].textContent;
   $('f').addEventListener('submit',e=>{
     e.preventDefault();
     const g=i=>$(i).value.trim();
-    okT.textContent=`Bonjour Horizon Mobilité,\n\nJe m'appelle ${g('nom')} (${g('mail')}).\nPays de résidence : ${g('res')}\nNiveau : ${g('niveau')}\nPays visé : ${g('pays')}\nProjet : ${g('projet')}\n\n${g('msg')}`;
+    okT.textContent=`${tr('m.hello')}\n\n${tr('m.iam',{nom:g('nom'),mail:g('mail')})}\n${tr('m.res')} : ${g('res')}\n${tr('m.level')} : ${sel('niveau')}\n${tr('m.country')} : ${sel('pays')}\n${tr('m.project')} : ${sel('projet')}\n\n${g('msg')}`;
     ok.style.display='block';
   });
-  $('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(okT.textContent);e.target.textContent='Copié'}catch(err){e.target.textContent='Sélectionnez le texte pour copier'}});
+  $('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(okT.textContent);e.target.textContent=tr('f.copied')}catch(err){e.target.textContent=tr('f.copyFail')}});
 }
+};
+
+if(L==='fr'||(window.HM_LANG&&window.HM_LANG[L]))boot();
+else{const s=document.createElement('script');s.src='lang/'+L+'.js';s.onload=boot;s.onerror=()=>{L='fr';boot()};document.head.appendChild(s)}
 }
