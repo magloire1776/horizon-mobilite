@@ -128,7 +128,9 @@ nav.top .wrap{flex-wrap:wrap;row-gap:6px}
 .tools{display:flex;gap:8px;align-items:center}
 .langsel select{min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Inter,sans-serif;padding:0 10px;width:auto}
 .a11y-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:600 14px Inter,sans-serif;cursor:pointer}
-@media(max-width:700px){.a11y-btn span{display:none}.links{order:3;width:100%;margin-left:0}.tools{margin-left:auto}}
+@media(max-width:1280px){.a11y-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.a11y-btn{padding:0 11px}}
+.tools{margin-left:auto}.links{gap:16px}
+@media(max-width:760px){.links{order:3;width:100%;margin-left:0}}
 .a11y-panel{border-top:1px solid var(--line);background:var(--card)}
 .a11y-panel .wrap{padding:18px max(5vw,16px);display:grid;gap:12px;max-width:640px;margin:0}
 .a11y-panel h2{font-size:22px;margin:0}
@@ -152,3 +154,4 @@ html.hc .tile,html.hc .opp,html.hc .facts,html.hc form,html.hc .dest article{bor
 html.hc .opp .meta span{background:#fff!important;color:#000!important}
 html.hc .hero svg{filter:contrast(1.2)}
 html.hc :focus-visible{outline:4px solid #ffe600}
+.flags a{text-decoration:none;color:inherit}
